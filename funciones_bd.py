@@ -49,6 +49,8 @@ def cargar_monto_diario():
         # TODO 3: Si no hay registro para hoy (fila is None), inserta una nueva fila
         # con la fecha de hoy y monto_total en 0.0, luego haz commit.
         # Pista: INSERT INTO resumen_diario (fecha, monto_total) VALUES (?, ?)
+
+        cursor.execute("INSERT INTO resumen_diario (fecha, monto_total) VALUES (?, ?)",(hoy, monto,))
         pass
         monto = 0.0
         
@@ -63,6 +65,8 @@ def guardar_monto_diario(nuevo_monto):
     
     # TODO 4: Actualiza el campo 'monto_total' con 'nuevo_monto' para la fecha 'hoy'.
     # Pista: UPDATE resumen_diario SET monto_total = ? WHERE fecha = ?
+
+    cursor.execute("UPDATE resumen_diario SET monto_total = ? WHERE fecha = ?",(nuevo_monto, hoy,))
     
     conexion.commit()
     conexion.close()
