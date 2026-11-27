@@ -9,6 +9,7 @@ def iniciar_caja():
     monto_total_diario = cargar_monto_diario()
     caja_abierta = True
     inicializar_bd()
+    print("Su saldo recuperado es", monto_total_diario)
 
     while caja_abierta:
         opcion = mostrar_menu()
@@ -16,7 +17,6 @@ def iniciar_caja():
         if opcion == "1":
             monto_total_diario += procesar_venta()
             guardar_monto_diario(monto_total_diario)
-            print("Su saldo recuperado es", monto_total_diario)
         elif opcion == "2":
             imprimir_separador()
             print("TOTAL ACUMULADO DEL DÍA")
