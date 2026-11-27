@@ -49,11 +49,11 @@ def cargar_monto_diario():
         # TODO 3: Si no hay registro para hoy (fila is None), inserta una nueva fila
         # con la fecha de hoy y monto_total en 0.0, luego haz commit.
         # Pista: INSERT INTO resumen_diario (fecha, monto_total) VALUES (?, ?)
-
-        cursor.execute("INSERT INTO resumen_diario (fecha, monto_total) VALUES (?, ?)",(hoy, monto,))
-        pass
         monto = 0.0
         
+        cursor.execute("INSERT INTO resumen_diario (fecha, monto_total) VALUES (?, ?)",(hoy, monto,))
+        
+    conexion.commit() 
     conexion.close()
     return monto
 
